@@ -1,0 +1,30 @@
+# Red Hat hardened image override values for local testing
+
+image:
+  repository: localhost/openshell/gateway
+  tag: dev
+  pullPolicy: Never  # Image already loaded into minikube
+
+kubernetes:
+  image:
+    repository: localhost/openshell/supervisor
+    tag: dev
+    pullPolicy: Never  # Image already loaded into minikube
+
+# Supervisor image configuration (for sandboxes)
+supervisor:
+  image:
+    repository: localhost/openshell/supervisor
+    tag: dev
+    pullPolicy: Never
+  sideloadMethod: init-container  # Use init-container instead of image-volume
+
+# Gateway configuration
+server:
+  auth:
+    allowUnauthenticatedUsers: true
+  appArmorProfile: ""  # Disable deprecated appArmor config
+
+# Use in-memory database for testing
+database:
+  url: "sqlite::memory:"
